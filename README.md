@@ -21,6 +21,15 @@ Requirements: Node.js 22.x (20.9+ minimum for Next.js 16), npm, and either Docke
    docker compose up -d
    ```
 
+   Or use the precompiled Postgres.app installed next to this project in `../postgres`:
+
+   ```bash
+   ../postgres/Postgres.app/Contents/Versions/16/bin/pg_ctl \
+     -D ../postgres/data -l ../postgres/postgres.log start
+   ```
+
+   Stop that local server with the same `pg_ctl` path and `-D ../postgres/data stop`.
+
    The local database is `campusmart`, with user/password `postgres`/`postgres` on port 5432. For an existing local PostgreSQL install, create that database/user or update `DATABASE_URL` and `DIRECT_URL`.
 
 3. Install packages and prepare the database:
