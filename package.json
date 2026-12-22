@@ -1,0 +1,48 @@
+{
+  "name": "campusmart",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/with-env.mjs ./node_modules/.bin/prisma generate && next build",
+    "start": "next start",
+    "db:generate": "node scripts/with-env.mjs ./node_modules/.bin/prisma generate",
+    "db:migrate": "node scripts/with-env.mjs ./node_modules/.bin/prisma migrate dev",
+    "db:deploy": "node scripts/with-env.mjs ./node_modules/.bin/prisma migrate deploy",
+    "db:seed": "node scripts/with-env.mjs ./node_modules/.bin/tsx prisma/seed.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:concurrency": "node scripts/with-env.mjs ./node_modules/.bin/tsx scripts/test-reservation-concurrency.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "analyze": "ANALYZE=true next build --webpack",
+    "lighthouse:home": "lighthouse http://localhost:3000 --output=json --output-path=./reports/lighthouse-home.json",
+    "lighthouse:catalogue": "lighthouse http://localhost:3000/products --output=json --output-path=./reports/lighthouse-catalogue.json",
+    "lighthouse:product": "lighthouse http://localhost:3000/products/seed-product-0001 --output=json --output-path=./reports/lighthouse-product.json"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^2.4.3",
+    "jose": "^5.10.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@next/bundle-analyzer": "^16.5.3",
+    "@playwright/test": "^1.56.1",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.5.3",
+    "lighthouse": "^12.8.2",
+    "prisma": "^6.19.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  }
+}
