@@ -311,7 +311,7 @@ async function main() {
 
     return {
       id: `seed-product-${String(productNumber).padStart(4, "0")}`,
-      vendorId: vendorIds[Math.floor(offset / 40)],
+      vendorId: vendorIds[offset % vendorIds.length],
       categoryId,
       title: copyNumber === 0 ? template.title : `${template.title} - Campus listing ${copyNumber + 1}`,
       description: template.description,
