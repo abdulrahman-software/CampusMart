@@ -97,12 +97,16 @@ export async function getPublicProducts(query: CatalogueQuery, take = 30) {
           : sort === "price-asc"
             ? [{ priceCents: "asc" as const }, { id: "asc" as const }]
             : [{ priceCents: "desc" as const }, { id: "desc" as const }];
-      return db.product.findMany({
+      const products = await db.product.findMany({
         where,
         include: { vendor: true, category: true, images: { orderBy: { position: "asc" }, take: 1 } },
         orderBy,
         take: pageSize + 1,
       });
+      return products.map(({ createdAt, ...product }) => ({
+        ...product,
+        createdAt: createdAt.toISOString(),
+      }));
     },
     ["campusmart-public-products-v1"],
     { revalidate: 60, tags: ["products"] },
@@ -126,7 +130,7 @@ export async function getPublicProducts(query: CatalogueQuery, take = 30) {
       hasMore && last
         ? encodeCatalogueCursor({
             id: last.id,
-            createdAt: last.createdAt.toISOString(),
+            createdAt: last.createdAt,
             priceCents: last.priceCents,
             sort: query.sort,
           })
